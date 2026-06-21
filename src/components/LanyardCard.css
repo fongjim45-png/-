@@ -1,0 +1,177 @@
+.lanyard-card {
+  --cord-color: rgba(218, 221, 226, 0.52);
+  position: relative;
+  height: 382px;
+  padding-top: 70px;
+  perspective: 900px;
+}
+
+.lanyard-cord {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 84px;
+  height: 84px;
+  border-right: 2px solid var(--cord-color);
+  border-bottom: 2px solid var(--cord-color);
+  border-radius: 0 0 26px 0;
+  transform: translateX(-50%) rotate(45deg);
+  opacity: 0.76;
+}
+
+.lanyard-cord::before,
+.lanyard-cord::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.36);
+}
+
+.lanyard-cord::before {
+  right: -5px;
+  bottom: 10px;
+  width: 8px;
+  height: 8px;
+}
+
+.lanyard-cord::after {
+  right: 10px;
+  bottom: -5px;
+  width: 8px;
+  height: 8px;
+}
+
+.lanyard-clip {
+  position: absolute;
+  top: 58px;
+  left: 50%;
+  z-index: 2;
+  width: 54px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.06)),
+    rgba(26, 27, 30, 0.9);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.34);
+  transform: translateX(-50%);
+}
+
+.lanyard-clip span {
+  width: 28px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(7, 7, 8, 0.82);
+}
+
+.lanyard-glow-card {
+  position: relative;
+  height: 312px;
+  transform-origin: 50% 8px;
+  animation: lanyard-sway 5.2s ease-in-out var(--lanyard-delay) infinite;
+  transition:
+    box-shadow 0.24s ease,
+    transform 0.24s ease;
+}
+
+.lanyard-glow-card .border-glow-inner {
+  height: 100%;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 18% 10%, rgba(255, 42, 31, 0.18), transparent 28%),
+    radial-gradient(circle at 92% 16%, rgba(255, 255, 255, 0.1), transparent 24%),
+    linear-gradient(145deg, rgba(49, 51, 56, 0.78), rgba(13, 14, 17, 0.9));
+}
+
+.lanyard-badge {
+  position: relative;
+  height: 312px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 30px;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.lanyard-badge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.36;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+  background-size: 30px 30px;
+  pointer-events: none;
+}
+
+.lanyard-card:hover .lanyard-glow-card {
+  animation: none;
+  box-shadow:
+    0 36px 92px rgba(0, 0, 0, 0.42),
+    0 0 26px rgba(255, 255, 255, 0.08);
+  transform: rotateX(5deg) rotateY(-5deg) translateY(-8px);
+}
+
+.lanyard-badge > * {
+  position: relative;
+  z-index: 1;
+}
+
+.lanyard-badge-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.lanyard-badge-top > span {
+  color: rgba(255, 255, 255, 0.18);
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 3.6rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.lanyard-label {
+  margin: 8px 0 0;
+  color: #c8cbd1;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lanyard-badge h3 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.55rem, 2vw, 2.1rem);
+  line-height: 1.18;
+}
+
+.lanyard-badge p:last-child {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 1rem;
+  line-height: 1.7;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+@keyframes lanyard-sway {
+  0%,
+  100% {
+    transform: rotateZ(-1deg);
+  }
+
+  50% {
+    transform: rotateZ(1deg);
+  }
+}
